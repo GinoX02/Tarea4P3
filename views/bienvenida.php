@@ -4,6 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $nombreUsuario = isset($_SESSION['usuario']['nombre']) ? $_SESSION['usuario']['nombre'] : null;
+$rolUsuario = isset($_SESSION['usuario']['rol']) ? $_SESSION['usuario']['rol'] : null;
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -74,6 +75,12 @@ $nombreUsuario = isset($_SESSION['usuario']['nombre']) ? $_SESSION['usuario']['n
             transform: scale(1.05);
         }
 
+        .botones button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .cerrar-sesion {
             margin-top: 20px;
         }
@@ -107,9 +114,28 @@ $nombreUsuario = isset($_SESSION['usuario']['nombre']) ? $_SESSION['usuario']['n
     <p>Selecciona una opción:</p>
 
     <div class="botones">
-        <button onclick="location.href='create.php'">📝 Registrarse</button>
-        <button onclick="location.href='read.php'">🔍 Buscar Usuarios</button>
+        <button
+            onclick="<?php
+                if (!$nombreUsuario) {
+                    echo "alert('Debes iniciar sesión para usar esta función.'); return false;";
+                } elseif ($rolUsuario !== 'admin') {
+                    echo "alert('Solo los administradores pueden registrar usuarios.'); return false;";
+                } else {
+                    echo "location.href='create.php'";
+                }
+            ?>"
+            <?php if (!$nombreUsuario || $rolUsuario !== 'admin') echo 'disabled'; ?>
+        >📝 Registrar usuarios </button>
+
+        <button
+            onclick="<?php if (!$nombreUsuario) { echo "alert('Debes iniciar sesión para usar esta función.'); return false;"; } else { echo "location.href='read.php'"; } ?>"
+            <?php if (!$nombreUsuario) echo 'disabled'; ?>
+        >🔍 Buscar Usuarios</button>
     </div>
+
+    <?php if (!$nombreUsuario): ?>
+        <p id="mensaje-login">⚠️ Debes iniciar sesión para usar el programa.</p>
+    <?php endif; ?>
 
     <?php if ($nombreUsuario): ?>
     <div class="cerrar-sesion">

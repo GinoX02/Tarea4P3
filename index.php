@@ -1,6 +1,7 @@
 <?php
-// index.php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 include('includes/header.php');
 include('views/bienvenida.php');
 include('includes/footer.php');

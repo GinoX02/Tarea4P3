@@ -24,8 +24,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
     $nombre = $conn->real_escape_string($_POST['nombre']);
     $email = $conn->real_escape_string($_POST['email']);
     $telefono = $conn->real_escape_string($_POST['telefono']);
+    $rol = isset($_POST['rol']) && in_array($_POST['rol'], ['user', 'admin']) ? $_POST['rol'] : 'user';
 
-    $sql = "UPDATE usuarios SET nombre = '$nombre', email = '$email', telefono = '$telefono' WHERE id = $id";
+    $sql = "UPDATE usuarios SET nombre = '$nombre', email = '$email', telefono = '$telefono', rol = '$rol' WHERE id = $id";
 
     if ($conn->query($sql) === TRUE) {
         $mensaje = "Usuario actualizado correctamente.";
@@ -73,7 +74,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
         }
 
         input[type="text"],
-        input[type="email"] {
+        input[type="email"],
+        select {
             width: 100%;
             padding: 10px;
             margin-top: 5px;
@@ -116,13 +118,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
             <input type="hidden" name="id" value="<?php echo $usuario['id']; ?>">
 
             <label>Nombre:</label>
-            <input type="text" name="nombre" value="<?php echo $usuario['nombre']; ?>" required>
+            <input type="text" name="nombre" value="<?php echo htmlspecialchars($usuario['nombre']); ?>" required>
 
             <label>Email:</label>
-            <input type="email" name="email" value="<?php echo $usuario['email']; ?>" required>
+            <input type="email" name="email" value="<?php echo htmlspecialchars($usuario['email']); ?>" required>
 
             <label>Teléfono:</label>
-            <input type="text" name="telefono" value="<?php echo $usuario['telefono']; ?>" required>
+            <input type="text" name="telefono" value="<?php echo htmlspecialchars($usuario['telefono']); ?>" required>
+
+            <label>Rol:</label>
+            <select name="rol" required>
+                <option value="user" <?php if ($usuario['rol'] === 'user') echo 'selected'; ?>>Usuario</option>
+                <option value="admin" <?php if ($usuario['rol'] === 'admin') echo 'selected'; ?>>Administrador</option>
+            </select>
 
             <input type="submit" value="Actualizar">
             <a href="read.php"><button type="button">Volver a la lista</button></a>

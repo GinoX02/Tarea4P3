@@ -168,7 +168,7 @@ $logueado = isset($_SESSION['usuario']);
                 <?php if ($logueado): ?>
                 <td class="acciones">
                     <?php if ($id_usuario_actual == $fila['id']): ?>
-                        <a href="perfil.php">👤 Perfil</a>
+                        <a href="profile.php">👤 Perfil</a>
                     <?php elseif ($rol === 'admin'): ?>
                         <a href="update.php?id=<?php echo $fila['id']; ?>">✏️ Editar</a>
                         <a href="delete.php?id=<?php echo $fila['id']; ?>" onclick="return confirm('¿Eliminar al usuario <?php echo addslashes($fila['nombre']); ?>?');">🗑️ Eliminar</a>
